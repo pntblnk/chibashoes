@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lookbook — Sakura Kicks</title>
+<meta name="description" content="The Sakura Kicks lookbook is coming soon." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Zen+Maru+Gothic:wght@300;400;500;700&display=swap" rel="stylesheet" />
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --pink:       #ef6f96;
+  --pink-deep:  #e2517e;
+  --pink-soft:  #f9cfdd;
+  --pink-wash:  #fbe3ea;
+  --pink-bg:    #fdf3f6;
+  --ink:        #241a20;
+  --ink-2:      #4a3c43;
+  --muted:      #96858c;
+  --line:       rgba(36,26,32,0.08);
+  --shadow-sm:  0 2px 10px rgba(160,80,110,0.08);
+  --shadow-md:  0 12px 32px rgba(160,80,110,0.14);
+  --r-sm: 10px;
+}
+
+body {
+  font-family: 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', sans-serif;
+  color: var(--ink);
+  background: linear-gradient(135deg, #fff 0%, #fdf0f4 45%, #fbe4ec 100%);
+  min-height: 100vh; display: flex; flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+}
+h1 { font-family: 'Outfit', sans-serif; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+.container { width: min(1240px, 92%); margin: 0 auto; }
+
+header {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+.nav { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+.logo { display: flex; align-items: center; gap: 10px; }
+.logo svg { width: 34px; height: 34px; }
+.logo-text { line-height: 1; }
+.logo-text .top { font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 21px; letter-spacing: 0.04em; color: var(--pink); }
+.logo-text .bottom { font-size: 9px; letter-spacing: 0.52em; color: var(--ink-2); font-weight: 600; margin-top: 3px; text-transform: uppercase; }
+.nav-links { display: flex; gap: 34px; }
+.nav-links a {
+  font-size: 12.5px; font-weight: 600; letter-spacing: 0.12em;
+  color: var(--ink-2); text-transform: uppercase;
+  position: relative; padding: 6px 0; transition: color .25s;
+}
+.nav-links a::after {
+  content: ''; position: absolute; left: 0; bottom: 0;
+  width: 100%; height: 2px; background: var(--pink); border-radius: 2px;
+  transform: scaleX(0); transform-origin: left;
+  transition: transform .3s cubic-bezier(.4,0,.2,1);
+}
+.nav-links a:hover, .nav-links a.active { color: var(--pink); }
+.nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
+.nav-icons { display: flex; align-items: center; gap: 6px; }
+.icon-btn {
+  width: 40px; height: 40px; border-radius: 50%;
+  display: grid; place-items: center; position: relative;
+  color: var(--ink-2); transition: background .25s, color .25s;
+}
+.icon-btn:hover { background: var(--pink-wash); color: var(--pink-deep); }
+.icon-btn svg { width: 19px; height: 19px; }
+.cart-count {
+  position: absolute; top: 2px; right: 0;
+  min-width: 17px; height: 17px; padding: 0 4px;
+  background: var(--pink-deep); color: #fff;
+  font-size: 10px; font-weight: 700; border-radius: 9px;
+  display: grid; place-items: center;
+  transform: scale(0); transition: transform .3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cart-count.show { transform: scale(1); }
+
+main {
+  flex: 1; display: grid; place-items: center;
+  position: relative; overflow: hidden; isolation: isolate;
+  padding: 70px 0;
+}
+#petals { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+.soon { position: relative; z-index: 5; text-align: center; max-width: 520px; width: 92%; }
+.soon .mascot {
+  width: 150px; margin: 0 auto 24px;
+  background: #fff; border-radius: 22px; box-shadow: var(--shadow-md);
+  transform: rotate(-2deg);
+}
+.soon .tag {
+  display: inline-block; font-size: 11px; font-weight: 700;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--pink-deep); background: rgba(255,255,255,0.8);
+  border: 1px solid var(--pink-soft); border-radius: 999px;
+  padding: 8px 18px; margin-bottom: 18px;
+}
+.soon h1 { font-size: clamp(34px, 4.5vw, 50px); font-weight: 800; line-height: 1.08; }
+.soon h1 .accent { color: var(--pink); }
+.soon p { margin: 18px 0 30px; font-size: 15px; line-height: 1.75; color: var(--ink-2); font-weight: 300; }
+.notify { display: flex; background: #fff; border-radius: 14px; padding: 6px; box-shadow: var(--shadow-md); max-width: 420px; margin: 0 auto 22px; }
+.notify input {
+  flex: 1; border: none; outline: none; background: none;
+  padding: 12px 16px; font-size: 14px; font-family: inherit; color: var(--ink);
+}
+.notify button {
+  background: var(--pink); color: #fff; border-radius: 10px;
+  padding: 12px 22px; font-family: 'Outfit', sans-serif;
+  font-size: 11.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+  transition: background .25s;
+}
+.notify button:hover { background: var(--pink-deep); }
+.notify-done { display: none; font-size: 14px; color: var(--pink-deep); font-weight: 600; margin-bottom: 22px; }
+.back {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 12px; font-weight: 700; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink-2); transition: color .25s;
+}
+.back:hover { color: var(--pink-deep); }
+
+.mini-footer {
+  background: rgba(255,255,255,0.6); border-top: 1px solid var(--line);
+  padding: 24px 0; text-align: center; font-size: 12.5px; color: var(--muted);
+}
+.mini-footer a { color: var(--pink-deep); font-weight: 600; }
+@media (max-width: 1080px) { .nav-links { display: none; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="logo" href="index.html" aria-label="Sakura Kicks home">
+      <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <g fill="#ef6f96">
+          <ellipse cx="24" cy="12.5" rx="6.5" ry="8.5"/>
+          <ellipse cx="35" cy="20.5" rx="6.5" ry="8.5" transform="rotate(72 35 20.5)"/>
+          <ellipse cx="30.8" cy="33.5" rx="6.5" ry="8.5" transform="rotate(144 30.8 33.5)"/>
+          <ellipse cx="17.2" cy="33.5" rx="6.5" ry="8.5" transform="rotate(216 17.2 33.5)"/>
+          <ellipse cx="13" cy="20.5" rx="6.5" ry="8.5" transform="rotate(288 13 20.5)"/>
+        </g>
+        <circle cx="24" cy="24" r="4" fill="#fbe3ea"/>
+      </svg>
+      <span class="logo-text"><span class="top">SAKURA</span><br/><span class="bottom">Kicks</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="about.html">About</a>
+      <a href="lookbook.html" class="active">Lookbook</a>
+      <a href="journal.html">Journal</a>
+    </nav>
+    <div class="nav-icons">
+      <button class="icon-btn" aria-label="Search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+      </button>
+      <button class="icon-btn" aria-label="Account">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg>
+      </button>
+      <a class="icon-btn" href="checkout.html" aria-label="Cart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1.5 13.5a1 1 0 0 1-1 1.1H5.5a1 1 0 0 1-1-1.1L6 7Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <canvas id="petals" aria-hidden="true"></canvas>
+  <div class="soon">
+    <img class="mascot" src="images/mascot.jpg" alt="Sakura Kicks chibi mascot" />
+    <span class="tag">Coming Soon</span>
+    <h1>The <span class="accent">Lookbook</span> is blooming</h1>
+    <p>Street styling, fit checks, and full colorway editorials are on the way. Leave your email and be first to flip the pages.</p>
+    <form class="notify" id="notifyForm">
+      <input type="email" placeholder="Your email address" aria-label="Email address" required />
+      <button type="submit">Notify Me</button>
+    </form>
+    <div class="notify-done" id="notifyDone">🌸 You're on the list! We'll be in touch.</div>
+    <a class="back" href="shop.html">← Browse the collection meanwhile</a>
+  </div>
+</main>
+
+<div class="mini-footer">
+  © 2026 Sakura Kicks · <a href="index.html">Home</a> · <a href="shop.html">Shop</a> · <a href="journal.html">Journal</a>
+</div>
+
+<script>
+const getCart = () => { try { return JSON.parse(localStorage.getItem('sk-cart')) || []; } catch { return []; } };
+const n = getCart().reduce((s, i) => s + i.qty, 0);
+const badge = document.getElementById('cartCount');
+badge.textContent = n;
+badge.classList.toggle('show', n > 0);
+
+document.getElementById('notifyForm').addEventListener('submit', e => {
+  e.preventDefault();
+  e.target.style.display = 'none';
+  document.getElementById('notifyDone').style.display = 'block';
+});
+
+/* petals */
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const canvas = document.getElementById('petals');
+  const ctx = canvas.getContext('2d');
+  const host = canvas.parentElement;
+  let W, H, petals = [], raf;
+  function resize() {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    W = host.clientWidth; H = host.clientHeight;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resize();
+  addEventListener('resize', resize);
+  const COLORS = ['rgba(244,166,192,0.75)', 'rgba(249,201,217,0.8)', 'rgba(238,140,175,0.55)'];
+  const COUNT = Math.min(16, Math.floor(W / 80));
+  function make(seedY) {
+    return {
+      x: Math.random() * W, y: seedY ? Math.random() * H : -20,
+      size: 5 + Math.random() * 7, speedY: 0.35 + Math.random() * 0.6,
+      drift: 0.3 + Math.random() * 0.6, phase: Math.random() * Math.PI * 2,
+      spin: (Math.random() - 0.5) * 0.02, angle: Math.random() * Math.PI * 2,
+      color: COLORS[Math.floor(Math.random() * COLORS.length)]
+    };
+  }
+  for (let i = 0; i < COUNT; i++) petals.push(make(true));
+  function drawPetal(p) {
+    ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.angle); ctx.fillStyle = p.color;
+    ctx.beginPath();
+    ctx.moveTo(0, -p.size / 2);
+    ctx.bezierCurveTo(p.size * 0.6, -p.size * 0.45, p.size * 0.55, p.size * 0.4, 0, p.size / 2);
+    ctx.bezierCurveTo(-p.size * 0.55, p.size * 0.4, -p.size * 0.6, -p.size * 0.45, 0, -p.size / 2);
+    ctx.fill(); ctx.restore();
+  }
+  let last = 0;
+  function tick(ts) {
+    raf = requestAnimationFrame(tick);
+    if (ts - last < 1000 / 40) return;
+    last = ts;
+    ctx.clearRect(0, 0, W, H);
+    petals.forEach((p, i) => {
+      p.phase += 0.012; p.x += Math.sin(p.phase) * p.drift; p.y += p.speedY; p.angle += p.spin;
+      if (p.y > H + 24) petals[i] = make(false);
+      drawPetal(p);
+    });
+  }
+  raf = requestAnimationFrame(tick);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) cancelAnimationFrame(raf);
+    else raf = requestAnimationFrame(tick);
+  });
+})();
+</script>
+</body>
+</html>

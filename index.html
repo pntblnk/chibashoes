@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sakura Kicks — Anime-Inspired Premium Sneakers</title>
+<meta name="description" content="Premium sneakers inspired by anime, made for dreamers, rebels, and everyday legends." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Zen+Maru+Gothic:wght@300;400;500;700&display=swap" rel="stylesheet" />
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --pink:       #ef6f96;
+  --pink-deep:  #e2517e;
+  --pink-soft:  #f9cfdd;
+  --pink-wash:  #fbe3ea;
+  --pink-bg:    #fdf3f6;
+  --ink:        #241a20;
+  --ink-2:      #4a3c43;
+  --muted:      #96858c;
+  --line:       rgba(36,26,32,0.08);
+  --white:      #ffffff;
+  --card:       #ffffff;
+  --shadow-sm:  0 2px 10px rgba(160,80,110,0.08);
+  --shadow-md:  0 12px 32px rgba(160,80,110,0.14);
+  --shadow-lg:  0 24px 60px rgba(160,80,110,0.20);
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 24px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', sans-serif;
+  color: var(--ink);
+  background: var(--white);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .font-display { font-family: 'Outfit', sans-serif; }
+
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+ul { list-style: none; }
+
+.container { width: min(1240px, 92%); margin: 0 auto; }
+
+/* ============ HEADER ============ */
+header {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid transparent;
+  transition: border-color .3s, box-shadow .3s;
+}
+header.scrolled { border-bottom-color: var(--line); box-shadow: 0 4px 24px rgba(160,80,110,0.06); }
+
+.nav {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 72px;
+}
+
+.logo { display: flex; align-items: center; gap: 10px; }
+.logo svg { width: 34px; height: 34px; }
+.logo-text { line-height: 1; }
+.logo-text .top {
+  font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 21px;
+  letter-spacing: 0.04em; color: var(--pink);
+}
+.logo-text .bottom {
+  font-size: 9px; letter-spacing: 0.52em; color: var(--ink-2);
+  font-weight: 600; margin-top: 3px; text-transform: uppercase;
+}
+
+.nav-links { display: flex; gap: 34px; }
+.nav-links a {
+  font-size: 12.5px; font-weight: 600; letter-spacing: 0.12em;
+  color: var(--ink-2); text-transform: uppercase;
+  position: relative; padding: 6px 0;
+  transition: color .25s;
+}
+.nav-links a::after {
+  content: ''; position: absolute; left: 0; bottom: 0;
+  width: 100%; height: 2px; background: var(--pink);
+  border-radius: 2px; transform: scaleX(0); transform-origin: left;
+  transition: transform .3s cubic-bezier(.4,0,.2,1);
+}
+.nav-links a:hover, .nav-links a.active { color: var(--pink); }
+.nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
+
+.nav-icons { display: flex; align-items: center; gap: 6px; }
+.icon-btn {
+  width: 40px; height: 40px; border-radius: 50%;
+  display: grid; place-items: center; position: relative;
+  color: var(--ink-2); transition: background .25s, color .25s, transform .2s;
+}
+.icon-btn:hover { background: var(--pink-wash); color: var(--pink-deep); }
+.icon-btn:active { transform: scale(0.92); }
+.icon-btn svg { width: 19px; height: 19px; }
+.cart-count {
+  position: absolute; top: 2px; right: 0;
+  min-width: 17px; height: 17px; padding: 0 4px;
+  background: var(--pink-deep); color: #fff;
+  font-size: 10px; font-weight: 700; border-radius: 9px;
+  display: grid; place-items: center;
+  transform: scale(0); transition: transform .3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cart-count.show { transform: scale(1); }
+.cart-count.pop { animation: pop .4s cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes pop { 50% { transform: scale(1.45); } }
+
+/* ============ HERO ============ */
+.hero {
+  position: relative;
+  background: linear-gradient(135deg, #fff 0%, #fdf0f4 38%, #fbe4ec 100%);
+  overflow: hidden;
+  isolation: isolate;
+}
+#petals {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: 3;
+}
+.hero-art {
+  position: absolute; top: -24px; right: -50px; z-index: 1;
+  width: min(56vw, 900px); height: auto;
+  opacity: 0.55; pointer-events: none;
+  -webkit-mask-image: radial-gradient(110% 110% at 76% 12%, rgba(0,0,0,1) 36%, rgba(0,0,0,0.5) 58%, transparent 80%);
+  mask-image: radial-gradient(110% 110% at 76% 12%, rgba(0,0,0,1) 36%, rgba(0,0,0,0.5) 58%, transparent 80%);
+  mix-blend-mode: multiply;
+}
+
+.hero-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: 370px 1fr 110px;
+  align-items: center; gap: 20px;
+  padding: 46px 0 64px;
+  min-height: 640px;
+}
+
+.hero-copy { position: relative; z-index: 5; }
+.hero-copy .kicker {
+  display: flex; align-items: center; gap: 9px;
+  color: var(--pink-deep); font-size: 13.5px; font-weight: 500;
+  margin-bottom: 20px;
+}
+.hero-copy .kicker svg { width: 17px; height: 17px; }
+.hero-copy h1 {
+  font-size: clamp(44px, 4.6vw, 62px);
+  font-weight: 800; line-height: 1.04; letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.hero-copy h1 .accent { color: var(--pink); display: block; }
+.hero-copy p {
+  margin: 22px 0 30px; font-size: 15.5px; line-height: 1.7;
+  color: var(--ink-2); font-weight: 300; max-width: 340px;
+}
+
+.hero-cta { display: flex; gap: 14px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 12.5px; font-weight: 700; letter-spacing: 0.14em;
+  text-transform: uppercase; border-radius: var(--r-sm);
+  padding: 15px 26px; transition: all .28s cubic-bezier(.4,0,.2,1);
+}
+.btn-primary {
+  background: var(--pink); color: #fff;
+  box-shadow: 0 8px 22px rgba(226,81,126,0.35);
+}
+.btn-primary:hover { background: var(--pink-deep); transform: translateY(-2px); box-shadow: 0 12px 28px rgba(226,81,126,0.42); }
+.btn-primary .arrow { transition: transform .28s; }
+.btn-primary:hover .arrow { transform: translateX(4px); }
+.btn-ghost {
+  background: rgba(255,255,255,0.8); color: var(--ink);
+  border: 1px solid var(--line); box-shadow: var(--shadow-sm);
+}
+.btn-ghost:hover { border-color: var(--pink); color: var(--pink-deep); transform: translateY(-2px); }
+
+.hero-perks {
+  display: flex; gap: 30px; margin-top: 48px; flex-wrap: wrap;
+}
+.perk { display: flex; flex-direction: column; gap: 7px; }
+.perk svg { width: 24px; height: 24px; color: var(--ink); }
+.perk .t { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.perk .s { font-size: 11.5px; color: var(--muted); }
+
+/* hero shoe */
+.hero-stage { position: relative; z-index: 4; display: grid; place-items: center; min-height: 480px; }
+.hero-shoe {
+  width: min(680px, 100%);
+  filter: drop-shadow(0 36px 30px rgba(150,50,95,0.30));
+  animation: floaty 7s ease-in-out infinite;
+  transition: opacity .45s ease, transform .45s ease;
+}
+.hero-shoe.switching { opacity: 0; transform: translateY(14px) scale(0.985); }
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-shoe { animation: none; }
+}
+
+.hero-pagination {
+  position: absolute; bottom: -8px; left: 50%; transform: translateX(-50%); z-index: 5;
+  display: flex; align-items: center; gap: 14px;
+  font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 600;
+  color: var(--ink-2); letter-spacing: 0.08em;
+}
+.hero-pagination .track {
+  width: 74px; height: 2px; background: rgba(36,26,32,0.15); border-radius: 2px;
+  position: relative; overflow: hidden;
+}
+.hero-pagination .fill {
+  position: absolute; inset: 0; background: var(--pink);
+  transform-origin: left; transform: scaleX(0.333);
+  transition: transform .45s cubic-bezier(.4,0,.2,1);
+}
+
+/* thumbnail rail */
+.thumb-rail { display: flex; flex-direction: column; gap: 14px; align-items: center; position: relative; z-index: 5; }
+.thumb {
+  width: 82px; height: 82px; border-radius: var(--r-md);
+  background: #fff; padding: 8px;
+  border: 2px solid transparent;
+  box-shadow: var(--shadow-sm);
+  transition: all .28s cubic-bezier(.4,0,.2,1);
+}
+.thumb img { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; }
+.thumb:hover { transform: translateX(-4px); box-shadow: var(--shadow-md); }
+.thumb.active { border-color: var(--pink); box-shadow: 0 8px 22px rgba(226,81,126,0.25); }
+.thumb-rail .view-all {
+  margin-top: 6px; font-size: 10.5px; font-weight: 700;
+  letter-spacing: 0.18em; color: var(--ink-2); text-transform: uppercase;
+  transition: color .25s;
+}
+.thumb-rail .view-all:hover { color: var(--pink-deep); }
+
+/* ============ PINK BAND ============ */
+.band {
+  position: relative;
+  background: linear-gradient(90deg, var(--pink-wash), var(--pink-soft));
+  overflow: visible;
+}
+.band-grid {
+  display: grid; grid-template-columns: 1fr 1fr 1fr 340px;
+  align-items: center; gap: 24px; padding: 34px 0;
+}
+.band-feature { display: flex; align-items: flex-start; gap: 15px; }
+.band-feature svg { width: 30px; height: 30px; color: var(--pink-deep); flex-shrink: 0; }
+.band-feature .t { font-size: 12.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 5px; }
+.band-feature .s { font-size: 12.5px; color: var(--ink-2); line-height: 1.55; font-weight: 300; }
+
+.squad { position: relative; display: flex; align-items: flex-end; justify-content: flex-end; gap: 0; height: 100%; }
+.squad-mascot {
+  width: 136px; margin-bottom: -8px; position: relative; z-index: 2;
+  background: #fff; border-radius: 20px;
+  box-shadow: var(--shadow-md);
+  transform: translateY(-30px);
+  transition: transform .3s ease;
+}
+.squad:hover .squad-mascot { transform: translateY(-36px) rotate(-2deg); }
+.squad-bubble {
+  background: #fff; border-radius: 22px 22px 22px 6px;
+  padding: 18px 22px; box-shadow: var(--shadow-md);
+  position: relative; z-index: 3; margin-left: -18px; margin-bottom: 26px;
+}
+.squad-bubble .small { font-size: 12px; color: var(--pink-deep); font-weight: 600; }
+.squad-bubble .big { font-family: 'Outfit', sans-serif; font-size: 15.5px; font-weight: 700; margin: 2px 0 10px; }
+.btn-mini {
+  background: var(--pink-deep); color: #fff;
+  font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em;
+  padding: 9px 16px; border-radius: 8px; text-transform: uppercase;
+  transition: all .25s;
+  display: inline-block;
+}
+.btn-mini:hover { background: var(--ink); transform: translateY(-1px); }
+
+/* ============ NEW ARRIVALS ============ */
+.arrivals { padding: 90px 0 70px; }
+.arrivals-grid {
+  display: grid; grid-template-columns: 300px 1fr;
+  gap: 48px; align-items: start;
+}
+.section-head .kicker {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 11.5px; font-weight: 700; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--ink-2); margin-bottom: 14px;
+}
+.section-head .kicker svg { width: 16px; height: 16px; color: var(--pink); }
+.section-head h2 {
+  font-size: clamp(30px, 3vw, 38px); font-weight: 800; line-height: 1.12;
+}
+.section-head h2 .accent { color: var(--pink); display: block; }
+.section-head p {
+  margin: 18px 0 26px; font-size: 14px; line-height: 1.7;
+  color: var(--ink-2); font-weight: 300; max-width: 250px;
+}
+.link-arrow {
+  display: inline-flex; align-items: center; gap: 12px;
+  font-size: 11.5px; font-weight: 700; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--ink);
+  transition: color .25s;
+}
+.link-arrow .line {
+  width: 44px; height: 1.5px; background: currentColor;
+  position: relative; transition: transform .3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.link-arrow .line::after {
+  content: ''; position: absolute; right: -1px; top: 50%;
+  width: 8px; height: 8px; border-top: 1.5px solid currentColor; border-right: 1.5px solid currentColor;
+  transform: translateY(-50%) rotate(45deg);
+}
+.link-arrow:hover { color: var(--pink-deep); }
+.link-arrow:hover .line { transform: translateX(6px); }
+
+.product-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+
+.card {
+  background: var(--card); border-radius: var(--r-lg);
+  overflow: hidden; box-shadow: var(--shadow-sm);
+  border: 1px solid var(--line);
+  transition: transform .35s cubic-bezier(.4,0,.2,1), box-shadow .35s;
+  position: relative;
+}
+.card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+
+.card-media {
+  position: relative; overflow: hidden; aspect-ratio: 1 / 0.92;
+}
+.card-media img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform .6s cubic-bezier(.4,0,.2,1);
+}
+.card:hover .card-media img { transform: scale(1.06); }
+.card-media::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(255,255,255,0.25), transparent 40%);
+  pointer-events: none;
+}
+
+.badge-new {
+  position: absolute; top: 16px; left: 16px; z-index: 2;
+  background: var(--pink-deep); color: #fff;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.16em;
+  padding: 6px 12px; border-radius: 7px; text-transform: uppercase;
+}
+.wish {
+  position: absolute; top: 13px; right: 13px; z-index: 2;
+  width: 38px; height: 38px; border-radius: 50%;
+  background: rgba(255,255,255,0.92); backdrop-filter: blur(6px);
+  display: grid; place-items: center;
+  color: var(--ink-2);
+  box-shadow: var(--shadow-sm);
+  transition: all .25s;
+}
+.wish svg { width: 17px; height: 17px; }
+.wish:hover { color: var(--pink-deep); transform: scale(1.1); }
+.wish.on { color: var(--pink-deep); animation: pop .4s cubic-bezier(0.22, 1, 0.36, 1); }
+.wish.on svg path { fill: var(--pink-deep); }
+
+.card-body { padding: 20px 22px 22px; }
+.card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.card-name { font-family: 'Outfit', sans-serif; font-size: 15px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; }
+.card-price { font-size: 14px; font-weight: 600; color: var(--ink-2); margin-top: 5px; }
+.dots { display: flex; gap: 7px; margin-top: 8px; }
+.dot { width: 13px; height: 13px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.08); }
+
+.add-cart {
+  margin-top: 16px; width: 100%;
+  background: var(--pink-bg); color: var(--pink-deep);
+  font-family: 'Outfit', sans-serif; font-size: 11.5px; font-weight: 700;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  padding: 13px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center; gap: 9px;
+  transition: all .28s;
+}
+.add-cart svg { width: 16px; height: 16px; }
+.add-cart:hover { background: var(--pink-deep); color: #fff; box-shadow: 0 8px 20px rgba(226,81,126,0.3); }
+.add-cart.added { background: var(--ink); color: #fff; }
+
+/* ============ TRUST STRIP ============ */
+.trust { border-top: 1px solid var(--line); padding: 38px 0; }
+.trust-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.trust-item { display: flex; align-items: center; gap: 15px; justify-content: center; }
+.trust-item .ico {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--pink-bg); display: grid; place-items: center;
+  color: var(--pink-deep); flex-shrink: 0;
+}
+.trust-item .ico svg { width: 20px; height: 20px; }
+.trust-item .t { font-size: 13px; font-weight: 700; }
+.trust-item .s { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+/* ============ FOOTER ============ */
+footer {
+  background: linear-gradient(180deg, var(--pink-bg), var(--pink-wash));
+  padding: 60px 0 30px; margin-top: 20px;
+}
+.footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.4fr; gap: 40px; }
+.footer-brand p { font-size: 13px; color: var(--ink-2); line-height: 1.7; font-weight: 300; margin-top: 14px; max-width: 260px; }
+.footer h4 { font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 18px; }
+.footer-links li { margin-bottom: 11px; }
+.footer-links a { font-size: 13.5px; color: var(--ink-2); transition: color .2s; }
+.footer-links a:hover { color: var(--pink-deep); }
+.newsletter p { font-size: 13px; color: var(--ink-2); margin-bottom: 14px; font-weight: 300; }
+.newsletter-form { display: flex; background: #fff; border-radius: 12px; padding: 5px; box-shadow: var(--shadow-sm); }
+.newsletter-form input {
+  flex: 1; border: none; outline: none; background: none;
+  padding: 10px 14px; font-size: 13.5px; font-family: inherit; color: var(--ink);
+}
+.newsletter-form button {
+  background: var(--pink); color: #fff; border-radius: 9px;
+  padding: 10px 18px; font-size: 11px; font-weight: 700; letter-spacing: 0.12em;
+  text-transform: uppercase; transition: background .25s;
+}
+.newsletter-form button:hover { background: var(--pink-deep); }
+.footer-bottom {
+  margin-top: 46px; padding-top: 22px; border-top: 1px solid rgba(36,26,32,0.08);
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 12px; color: var(--muted);
+}
+
+/* ============ TOAST ============ */
+.toast {
+  position: fixed; bottom: 28px; left: 50%;
+  transform: translate(-50%, 80px); opacity: 0;
+  background: var(--ink); color: #fff;
+  padding: 14px 24px; border-radius: 14px;
+  font-size: 13.5px; font-weight: 500;
+  display: flex; align-items: center; gap: 10px;
+  box-shadow: 0 16px 40px rgba(0,0,0,0.25);
+  z-index: 200; pointer-events: none;
+  transition: transform .45s cubic-bezier(0.22, 1, 0.36, 1), opacity .35s;
+}
+.toast.show { transform: translate(-50%, 0); opacity: 1; }
+.toast svg { width: 17px; height: 17px; color: #7ee2a0; }
+
+/* ============ REVEAL ============ */
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s ease, transform .8s cubic-bezier(.4,0,.2,1); }
+.reveal.visible { opacity: 1; transform: none; }
+.reveal.d1 { transition-delay: .1s; } .reveal.d2 { transition-delay: .2s; } .reveal.d3 { transition-delay: .3s; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 1080px) {
+  .nav-links { display: none; }
+  .hero-grid { grid-template-columns: 1fr; padding-bottom: 40px; min-height: 0; }
+  .hero-copy { text-align: center; padding-top: 20px; }
+  .hero-copy .kicker { justify-content: center; }
+  .hero-copy p { margin-inline: auto; }
+  .hero-cta { justify-content: center; }
+  .hero-perks { justify-content: center; }
+  .hero-art { opacity: 0.3; width: 92%; right: -18%; top: 0; }
+  .thumb-rail { flex-direction: row; justify-content: center; }
+  .band-grid { grid-template-columns: 1fr 1fr; }
+  .squad { justify-content: center; grid-column: 1 / -1; }
+  .arrivals-grid { grid-template-columns: 1fr; }
+  .section-head p { max-width: 460px; }
+  .product-row { grid-template-columns: repeat(2, 1fr); }
+  .trust-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .band-grid { grid-template-columns: 1fr; }
+  .product-row { grid-template-columns: 1fr; }
+  .trust-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .hero-perks { gap: 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header id="header">
+  <div class="container nav">
+    <a class="logo" href="index.html" aria-label="Sakura Kicks home">
+      <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <g fill="#ef6f96">
+          <ellipse cx="24" cy="12.5" rx="6.5" ry="8.5"/>
+          <ellipse cx="35" cy="20.5" rx="6.5" ry="8.5" transform="rotate(72 35 20.5)"/>
+          <ellipse cx="30.8" cy="33.5" rx="6.5" ry="8.5" transform="rotate(144 30.8 33.5)"/>
+          <ellipse cx="17.2" cy="33.5" rx="6.5" ry="8.5" transform="rotate(216 17.2 33.5)"/>
+          <ellipse cx="13" cy="20.5" rx="6.5" ry="8.5" transform="rotate(288 13 20.5)"/>
+        </g>
+        <circle cx="24" cy="24" r="4" fill="#fbe3ea"/>
+      </svg>
+      <span class="logo-text">
+        <span class="top">SAKURA</span><br/>
+        <span class="bottom">Kicks</span>
+      </span>
+    </a>
+
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="index.html" class="active">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="about.html">About</a>
+      <a href="lookbook.html">Lookbook</a>
+      <a href="journal.html">Journal</a>
+    </nav>
+
+    <div class="nav-icons">
+      <button class="icon-btn" aria-label="Search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+      </button>
+      <button class="icon-btn" aria-label="Account">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg>
+      </button>
+      <a class="icon-btn" href="checkout.html" aria-label="Cart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1.5 13.5a1 1 0 0 1-1 1.1H5.5a1 1 0 0 1-1-1.1L6 7Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <img class="hero-art" src="images/hero-art.jpg" alt="" aria-hidden="true" />
+  <canvas id="petals" aria-hidden="true"></canvas>
+
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <div class="kicker reveal">
+        <svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">
+          <ellipse cx="24" cy="12.5" rx="6.5" ry="8.5"/>
+          <ellipse cx="35" cy="20.5" rx="6.5" ry="8.5" transform="rotate(72 35 20.5)"/>
+          <ellipse cx="30.8" cy="33.5" rx="6.5" ry="8.5" transform="rotate(144 30.8 33.5)"/>
+          <ellipse cx="17.2" cy="33.5" rx="6.5" ry="8.5" transform="rotate(216 17.2 33.5)"/>
+          <ellipse cx="13" cy="20.5" rx="6.5" ry="8.5" transform="rotate(288 13 20.5)"/>
+        </svg>
+        <span class="jp">サクラの美学</span>
+      </div>
+      <h1 class="reveal d1">STEP INTO <span class="accent">YOUR WORLD</span></h1>
+      <p class="reveal d2">Premium sneakers inspired by anime, made for dreamers, rebels, and everyday legends.</p>
+      <div class="hero-cta reveal d2">
+        <a href="#arrivals" class="btn btn-primary">Shop Now <span class="arrow">→</span></a>
+        <a href="shop.html" class="btn btn-ghost">View Collection</a>
+      </div>
+      <div class="hero-perks reveal d3">
+        <div class="perk">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 8h13v8H1zM14 11h4l3 3v2h-7z"/><circle cx="5.5" cy="18" r="1.8"/><circle cx="17.5" cy="18" r="1.8"/></svg>
+          <span class="t">Free Shipping</span>
+          <span class="s">On all orders over $120</span>
+        </div>
+        <div class="perk">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5.5v6c0 5 3.4 8.6 8 10.5 4.6-1.9 8-5.5 8-10.5v-6L12 2Z"/><path d="m9 11.5 2.2 2.2L15.5 9.5"/></svg>
+          <span class="t">Premium Quality</span>
+          <span class="s">Built to last</span>
+        </div>
+        <div class="perk">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8.5 12 4 3 8.5v7L12 20l9-4.5v-7Z"/><path d="M3 8.5 12 13l9-4.5M12 13v7"/></svg>
+          <span class="t">Easy Returns</span>
+          <span class="s">30-day returns</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-stage">
+      <img class="hero-shoe" id="heroShoe" src="images/shoe-onyx-bloom-cut.png" alt="Onyx Bloom — anime-inspired high-top sneaker" />
+      <div class="hero-pagination">
+        <span id="pageCur">01</span>
+        <span class="track"><span class="fill" id="pageFill"></span></span>
+        <span>03</span>
+      </div>
+    </div>
+
+    <div class="thumb-rail reveal d2">
+      <button class="thumb active" data-shoe="images/shoe-onyx-bloom-cut.png" data-idx="1" aria-label="View Onyx Bloom">
+        <img src="images/shoe-onyx-bloom.jpg" alt="" />
+      </button>
+      <button class="thumb" data-shoe="images/shoe-sky-kawaii-cut.png" data-idx="2" aria-label="View Sky Kawaii">
+        <img src="images/shoe-sky-kawaii.jpg" alt="" />
+      </button>
+      <button class="thumb" data-shoe="images/shoe-nightfall-cut.png" data-idx="3" aria-label="View Nightfall">
+        <img src="images/shoe-nightfall.jpg" alt="" />
+      </button>
+      <a href="#arrivals" class="view-all">View All</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PINK BAND ============ -->
+<section class="band" id="band">
+  <div class="container band-grid">
+    <div class="band-feature reveal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.5 2.5M16.5 16.5 19 19M19 5l-2.5 2.5M7.5 16.5 5 19"/><circle cx="12" cy="12" r="3"/></svg>
+      <div>
+        <div class="t">Anime Inspired</div>
+        <div class="s">Unique designs for every fan</div>
+      </div>
+    </div>
+    <div class="band-feature reveal d1">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21C7 16.5 3 13 3 8.8 3 6 5.2 4 7.8 4c1.7 0 3.2.8 4.2 2.2C13 4.8 14.5 4 16.2 4 18.8 4 21 6 21 8.8c0 4.2-4 7.7-9 12.2Z"/></svg>
+      <div>
+        <div class="t">Made With Love</div>
+        <div class="s">Every detail crafted with passion</div>
+      </div>
+    </div>
+    <div class="band-feature reveal d2">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2l-6.1 3.4 1.4-6.8L2.2 9.1l6.9-.8L12 2Z"/></svg>
+      <div>
+        <div class="t">Limited Drops</div>
+        <div class="s">Exclusive styles. Limited quantities.</div>
+      </div>
+    </div>
+    <div class="squad reveal d2">
+      <img class="squad-mascot" src="images/mascot.jpg" alt="Sakura Kicks chibi mascot giving a peace sign" />
+      <div class="squad-bubble">
+        <div class="small">Join the</div>
+        <div class="big">Sakura Squad!</div>
+        <a href="#footer" class="btn-mini">Sign Up</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NEW ARRIVALS ============ -->
+<section class="arrivals" id="arrivals">
+  <div class="container arrivals-grid">
+    <div class="section-head reveal">
+      <div class="kicker">
+        <svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">
+          <ellipse cx="24" cy="12.5" rx="6.5" ry="8.5"/>
+          <ellipse cx="35" cy="20.5" rx="6.5" ry="8.5" transform="rotate(72 35 20.5)"/>
+          <ellipse cx="30.8" cy="33.5" rx="6.5" ry="8.5" transform="rotate(144 30.8 33.5)"/>
+          <ellipse cx="17.2" cy="33.5" rx="6.5" ry="8.5" transform="rotate(216 17.2 33.5)"/>
+          <ellipse cx="13" cy="20.5" rx="6.5" ry="8.5" transform="rotate(288 13 20.5)"/>
+        </svg>
+        New Arrivals
+      </div>
+      <h2>Fresh Drops <span class="accent">Just Landed</span></h2>
+      <p>Stay ahead of the game with our latest anime-inspired designs.</p>
+      <a href="shop.html" class="link-arrow">Explore All <span class="line"></span></a>
+    </div>
+
+    <div class="product-row">
+      <article class="card reveal d1" data-id="sakura-bloom">
+        <div class="card-media">
+          <span class="badge-new">New</span>
+          <button class="wish" aria-label="Add Sakura Bloom to wishlist">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20.5C7.5 16.5 4 13.4 4 9.8 4 7.4 5.9 5.7 8 5.7c1.5 0 2.9.7 4 2 1.1-1.3 2.5-2 4-2 2.1 0 4 1.7 4 4.1 0 3.6-3.5 6.7-8 10.7Z"/></svg>
+          </button>
+          <img src="images/shoe-sakura-bloom.jpg" alt="Sakura Bloom — pink cherry blossom high-top sneaker" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <div class="card-top">
+            <div>
+              <div class="card-name">Sakura Bloom</div>
+              <div class="card-price">$149.99</div>
+            </div>
+            <div class="dots">
+              <span class="dot" style="background:#ee6f96"></span>
+              <span class="dot" style="background:#f9c9d9"></span>
+              <span class="dot" style="background:#2d2d2d"></span>
+            </div>
+          </div>
+          <button class="add-cart" data-name="Sakura Bloom" data-price="149.99" data-img="images/shoe-sakura-bloom.jpg">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1.5 13.5a1 1 0 0 1-1 1.1H5.5a1 1 0 0 1-1-1.1L6 7Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>
+            Add to Cart
+          </button>
+        </div>
+      </article>
+
+      <article class="card reveal d2" data-id="sky-kawaii">
+        <div class="card-media">
+          <span class="badge-new">New</span>
+          <button class="wish" aria-label="Add Sky Kawaii to wishlist">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20.5C7.5 16.5 4 13.4 4 9.8 4 7.4 5.9 5.7 8 5.7c1.5 0 2.9.7 4 2 1.1-1.3 2.5-2 4-2 2.1 0 4 1.7 4 4.1 0 3.6-3.5 6.7-8 10.7Z"/></svg>
+          </button>
+          <img src="images/shoe-sky-kawaii.jpg" alt="Sky Kawaii — blue anime high-top sneaker" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <div class="card-top">
+            <div>
+              <div class="card-name">Sky Kawaii</div>
+              <div class="card-price">$149.99</div>
+            </div>
+            <div class="dots">
+              <span class="dot" style="background:#7aa8dd"></span>
+              <span class="dot" style="background:#cfe0f4"></span>
+              <span class="dot" style="background:#5a5a5a"></span>
+            </div>
+          </div>
+          <button class="add-cart" data-name="Sky Kawaii" data-price="149.99" data-img="images/shoe-sky-kawaii.jpg">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1.5 13.5a1 1 0 0 1-1 1.1H5.5a1 1 0 0 1-1-1.1L6 7Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>
+            Add to Cart
+          </button>
+        </div>
+      </article>
+
+      <article class="card reveal d3" data-id="nightfall">
+        <div class="card-media">
+          <span class="badge-new">New</span>
+          <button class="wish" aria-label="Add Nightfall to wishlist">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20.5C7.5 16.5 4 13.4 4 9.8 4 7.4 5.9 5.7 8 5.7c1.5 0 2.9.7 4 2 1.1-1.3 2.5-2 4-2 2.1 0 4 1.7 4 4.1 0 3.6-3.5 6.7-8 10.7Z"/></svg>
+          </button>
+          <img src="images/shoe-nightfall.jpg" alt="Nightfall — purple anime high-top sneaker" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <div class="card-top">
+            <div>
+              <div class="card-name">Nightfall</div>
+              <div class="card-price">$149.99</div>
+            </div>
+            <div class="dots">
+              <span class="dot" style="background:#8a6bb8"></span>
+              <span class="dot" style="background:#d9cdeb"></span>
+              <span class="dot" style="background:#2b2340"></span>
+            </div>
+          </div>
+          <button class="add-cart" data-name="Nightfall" data-price="149.99" data-img="images/shoe-nightfall.jpg">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1.5 13.5a1 1 0 0 1-1 1.1H5.5a1 1 0 0 1-1-1.1L6 7Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>
+            Add to Cart
+          </button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRUST STRIP ============ -->
+<section class="trust">
+  <div class="container trust-grid">
+    <div class="trust-item reveal">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>
+      <div><div class="t">Secure Checkout</div><div class="s">Your info is safe with us</div></div>
+    </div>
+    <div class="trust-item reveal d1">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 4 5.6 4 9s-1.5 6.4-4 9c-2.5-2.6-4-5.6-4-9s1.5-6.4 4-9Z"/></svg></span>
+      <div><div class="t">Worldwide Shipping</div><div class="s">Delivering to your door</div></div>
+    </div>
+    <div class="trust-item reveal d2">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="13" rx="2"/><path d="M4 12h16M12 8v13M12 8s-1-4-4-4-3 4 0 4h4ZM12 8s1-4 4-4 3 4 0 4h-4Z"/></svg></span>
+      <div><div class="t">Exclusive Rewards</div><div class="s">Earn points &amp; unlock perks</div></div>
+    </div>
+    <div class="trust-item reveal d3">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 16 0"/><rect x="2.5" y="12" width="4.5" height="7" rx="2"/><rect x="17" y="12" width="4.5" height="7" rx="2"/><path d="M19 19a3.5 3.5 0 0 1-3.5 3H13"/></svg></span>
+      <div><div class="t">24/7 Customer Support</div><div class="s">We're here for you</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer id="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="logo" href="index.html">
+          <svg viewBox="0 0 48 48" fill="none" aria-hidden="true" style="width:30px;height:30px">
+            <g fill="#ef6f96">
+              <ellipse cx="24" cy="12.5" rx="6.5" ry="8.5"/>
+              <ellipse cx="35" cy="20.5" rx="6.5" ry="8.5" transform="rotate(72 35 20.5)"/>
+              <ellipse cx="30.8" cy="33.5" rx="6.5" ry="8.5" transform="rotate(144 30.8 33.5)"/>
+              <ellipse cx="17.2" cy="33.5" rx="6.5" ry="8.5" transform="rotate(216 17.2 33.5)"/>
+              <ellipse cx="13" cy="20.5" rx="6.5" ry="8.5" transform="rotate(288 13 20.5)"/>
+            </g>
+            <circle cx="24" cy="24" r="4" fill="#fbe3ea"/>
+          </svg>
+          <span class="logo-text">
+            <span class="top" style="font-size:18px">SAKURA</span><br/>
+            <span class="bottom">Kicks</span>
+          </span>
+        </a>
+        <p>Anime-inspired premium sneakers crafted for dreamers, rebels, and everyday legends. Wear your world.</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <ul class="footer-links">
+          <li><a href="#arrivals">New Arrivals</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="about.html">Our Story</a></li>
+          <li><a href="lookbook.html">Lookbook</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <ul class="footer-links">
+          <li><a href="#">Shipping &amp; Returns</a></li>
+          <li><a href="#">Size Guide</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="newsletter">
+        <h4>Join the Sakura Squad</h4>
+        <p>Early access to limited drops, exclusive rewards, and petal-fresh news.</p>
+        <form class="newsletter-form" id="newsletterForm">
+          <input type="email" placeholder="Your email address" aria-label="Email address" required />
+          <button type="submit">Sign Up</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Sakura Kicks. All rights reserved.</span>
+      <span class="jp">サクラの美学 — The Sakura Aesthetic</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ TOAST ============ -->
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg>
+  <span id="toastMsg">Added to cart</span>
+</div>
+
+<script>
+/* ---------- header shadow on scroll ---------- */
+const header = document.getElementById('header');
+addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 10), { passive: true });
+
+/* ---------- scroll reveal ---------- */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* ---------- hero colorway switcher ---------- */
+const heroShoe = document.getElementById('heroShoe');
+const pageCur  = document.getElementById('pageCur');
+const pageFill = document.getElementById('pageFill');
+const names = { 1: 'Onyx Bloom', 2: 'Sky Kawaii', 3: 'Nightfall' };
+document.querySelectorAll('.thumb').forEach(t => {
+  t.addEventListener('click', () => {
+    if (t.classList.contains('active')) return;
+    document.querySelectorAll('.thumb').forEach(x => x.classList.remove('active'));
+    t.classList.add('active');
+    const idx = +t.dataset.idx;
+    heroShoe.classList.add('switching');
+    setTimeout(() => {
+      heroShoe.src = t.dataset.shoe;
+      heroShoe.alt = names[idx] + ' — anime-inspired high-top sneaker';
+      heroShoe.classList.remove('switching');
+    }, 380);
+    pageCur.textContent = '0' + idx;
+    pageFill.style.transform = 'scaleX(' + (idx / 3) + ')';
+  });
+});
+
+/* ---------- cart (localStorage, shared with checkout) ---------- */
+const CART_KEY = 'sk-cart';
+const getCart = () => { try { return JSON.parse(localStorage.getItem(CART_KEY)) || []; } catch { return []; } };
+const setCart = c => localStorage.setItem(CART_KEY, JSON.stringify(c));
+const cartCountEl = document.getElementById('cartCount');
+
+function syncBadge(pop) {
+  const n = getCart().reduce((s, i) => s + i.qty, 0);
+  cartCountEl.textContent = n;
+  cartCountEl.classList.toggle('show', n > 0);
+  if (pop && n > 0) {
+    cartCountEl.classList.remove('pop'); void cartCountEl.offsetWidth;
+    cartCountEl.classList.add('pop');
+  }
+}
+syncBadge(false);
+
+let toastTimer;
+function toast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+document.querySelectorAll('.add-cart').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const { name, price, img } = btn.dataset;
+    const cart = getCart();
+    const found = cart.find(i => i.name === name);
+    if (found) found.qty += 1;
+    else cart.push({ name, price: +price, img, qty: 1 });
+    setCart(cart);
+    syncBadge(true);
+    toast(name + ' added to cart');
+    btn.classList.add('added');
+    const orig = btn.innerHTML;
+    btn.innerHTML = '✓&nbsp; Added';
+    setTimeout(() => { btn.classList.remove('added'); btn.innerHTML = orig; }, 1400);
+  });
+});
+
+/* ---------- wishlist hearts ---------- */
+document.querySelectorAll('.wish').forEach(w => {
+  w.addEventListener('click', () => {
+    w.classList.toggle('on');
+    const path = w.querySelector('path');
+    path.style.fill = w.classList.contains('on') ? 'currentColor' : 'none';
+  });
+});
+
+/* ---------- newsletter ---------- */
+document.getElementById('newsletterForm').addEventListener('submit', e => {
+  e.preventDefault();
+  toast('Welcome to the Sakura Squad! 🌸');
+  e.target.reset();
+});
+
+/* ---------- falling petals (subtle) ---------- */
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const canvas = document.getElementById('petals');
+  const ctx = canvas.getContext('2d');
+  const hero = canvas.parentElement;
+  let W, H, petals = [], raf;
+
+  function resize() {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    W = hero.clientWidth; H = hero.clientHeight;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resize();
+  addEventListener('resize', resize);
+
+  const COLORS = ['rgba(244,166,192,0.75)', 'rgba(249,201,217,0.8)', 'rgba(238,140,175,0.55)'];
+  const COUNT = Math.min(18, Math.floor(W / 70));
+
+  function make(seedY) {
+    return {
+      x: Math.random() * W,
+      y: seedY ? Math.random() * H : -20,
+      size: 5 + Math.random() * 7,
+      speedY: 0.35 + Math.random() * 0.6,
+      drift: 0.3 + Math.random() * 0.6,
+      phase: Math.random() * Math.PI * 2,
+      spin: (Math.random() - 0.5) * 0.02,
+      angle: Math.random() * Math.PI * 2,
+      color: COLORS[Math.floor(Math.random() * COLORS.length)]
+    };
+  }
+  for (let i = 0; i < COUNT; i++) petals.push(make(true));
+
+  function drawPetal(p) {
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.angle);
+    ctx.fillStyle = p.color;
+    ctx.beginPath();
+    ctx.moveTo(0, -p.size / 2);
+    ctx.bezierCurveTo(p.size * 0.6, -p.size * 0.45, p.size * 0.55, p.size * 0.4, 0, p.size / 2);
+    ctx.bezierCurveTo(-p.size * 0.55, p.size * 0.4, -p.size * 0.6, -p.size * 0.45, 0, -p.size / 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  let last = 0;
+  function tick(ts) {
+    raf = requestAnimationFrame(tick);
+    if (ts - last < 1000 / 40) return;
+    last = ts;
+    ctx.clearRect(0, 0, W, H);
+    petals.forEach((p, i) => {
+      p.phase += 0.012;
+      p.x += Math.sin(p.phase) * p.drift;
+      p.y += p.speedY;
+      p.angle += p.spin;
+      if (p.y > H + 24) petals[i] = make(false);
+      drawPetal(p);
+    });
+  }
+  raf = requestAnimationFrame(tick);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) cancelAnimationFrame(raf);
+    else raf = requestAnimationFrame(tick);
+  });
+})();
+</script>
+</body>
+</html>

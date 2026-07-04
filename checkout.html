@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Checkout — Sakura Kicks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Zen+Maru+Gothic:wght@300;400;500;700&display=swap" rel="stylesheet" />
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --pink:       #ef6f96;
+  --pink-deep:  #e2517e;
+  --pink-soft:  #f9cfdd;
+  --pink-wash:  #fbe3ea;
+  --pink-bg:    #fdf3f6;
+  --ink:        #241a20;
+  --ink-2:      #4a3c43;
+  --muted:      #96858c;
+  --line:       rgba(36,26,32,0.08);
+  --white:      #ffffff;
+  --shadow-sm:  0 2px 10px rgba(160,80,110,0.08);
+  --shadow-md:  0 12px 32px rgba(160,80,110,0.14);
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 24px;
+}
+
+body {
+  font-family: 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', sans-serif;
+  color: var(--ink);
+  background: linear-gradient(180deg, #fff 0%, var(--pink-bg) 100%) fixed;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+h1, h2, h3 { font-family: 'Outfit', sans-serif; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+.container { width: min(1160px, 92%); margin: 0 auto; }
+
+/* ============ HEADER ============ */
+header {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+.nav { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+.logo { display: flex; align-items: center; gap: 10px; }
+.logo svg { width: 34px; height: 34px; }
+.logo-text { line-height: 1; }
+.logo-text .top { font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 21px; letter-spacing: 0.04em; color: var(--pink); }
+.logo-text .bottom { font-size: 9px; letter-spacing: 0.52em; color: var(--ink-2); font-weight: 600; margin-top: 3px; text-transform: uppercase; }
+.back-link {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 12.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--ink-2); transition: color .25s;
+}
+.back-link:hover { color: var(--pink-deep); }
+.secure-note {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 12px; color: var(--muted);
+}
+.secure-note svg { width: 15px; height: 15px; color: var(--pink-deep); }
+
+/* ============ LAYOUT ============ */
+.page-title { padding: 44px 0 8px; }
+.page-title h1 { font-size: clamp(28px, 3vw, 38px); font-weight: 800; }
+.page-title h1 .accent { color: var(--pink); }
+.steps {
+  display: flex; align-items: center; gap: 10px;
+  margin-top: 12px; font-size: 12px; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
+}
+.steps .on { color: var(--pink-deep); }
+.steps .sep { width: 26px; height: 1.5px; background: var(--pink-soft); border-radius: 2px; }
+
+.checkout-grid {
+  display: grid; grid-template-columns: 1fr 420px;
+  gap: 36px; padding: 30px 0 80px; align-items: start;
+}
+
+/* ============ PANELS ============ */
+.panel {
+  background: #fff; border: 1px solid var(--line);
+  border-radius: var(--r-lg); box-shadow: var(--shadow-sm);
+  padding: 28px; margin-bottom: 22px;
+}
+.panel h2 {
+  font-size: 16px; font-weight: 700; letter-spacing: 0.06em;
+  text-transform: uppercase; margin-bottom: 20px;
+  display: flex; align-items: center; gap: 10px;
+}
+.panel h2 .num {
+  width: 26px; height: 26px; border-radius: 50%;
+  background: var(--pink-wash); color: var(--pink-deep);
+  font-size: 13px; display: grid; place-items: center;
+}
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.field { margin-bottom: 14px; }
+.field label {
+  display: block; font-size: 11.5px; font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--ink-2); margin-bottom: 7px;
+}
+.field input, .field select {
+  width: 100%; font-family: inherit; font-size: 14.5px; color: var(--ink);
+  background: var(--pink-bg); border: 1.5px solid transparent;
+  border-radius: 12px; padding: 13px 15px; outline: none;
+  transition: border-color .25s, background .25s, box-shadow .25s;
+}
+.field input:focus, .field select:focus {
+  border-color: var(--pink); background: #fff;
+  box-shadow: 0 0 0 4px rgba(239,111,150,0.12);
+}
+.field input.error { border-color: #d94f4f; background: #fdf4f4; }
+.field .hint { font-size: 11px; color: #d94f4f; margin-top: 5px; display: none; }
+.field.show-hint .hint { display: block; }
+
+.card-row { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 14px; }
+
+/* ============ SUMMARY ============ */
+.summary { position: sticky; top: 94px; }
+.summary .panel { margin-bottom: 18px; }
+
+.cart-items { display: flex; flex-direction: column; gap: 16px; max-height: 340px; overflow-y: auto; padding-right: 4px; }
+.cart-items::-webkit-scrollbar { width: 5px; }
+.cart-items::-webkit-scrollbar-thumb { background: var(--pink-soft); border-radius: 3px; }
+
+.item { display: flex; gap: 14px; align-items: center; }
+.item-img {
+  width: 74px; height: 74px; border-radius: 14px; overflow: hidden;
+  border: 1px solid var(--line); flex-shrink: 0; background: #fff;
+}
+.item-img img { width: 100%; height: 100%; object-fit: cover; }
+.item-info { flex: 1; min-width: 0; }
+.item-name { font-family: 'Outfit', sans-serif; font-size: 13.5px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+.item-price { font-size: 13px; color: var(--muted); margin-top: 3px; }
+.item-controls { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+.qty { display: inline-flex; align-items: center; gap: 2px; background: var(--pink-bg); border-radius: 9px; padding: 2px; }
+.qty button {
+  width: 26px; height: 26px; border-radius: 7px; font-size: 15px; font-weight: 700;
+  color: var(--pink-deep); display: grid; place-items: center;
+  transition: background .2s, transform .15s;
+}
+.qty button:hover { background: #fff; }
+.qty button:active { transform: scale(0.9); }
+.qty .n { min-width: 24px; text-align: center; font-size: 13.5px; font-weight: 700; }
+.remove { font-size: 11px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; transition: color .2s; }
+.remove:hover { color: #d94f4f; }
+.item-total { font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 14.5px; white-space: nowrap; }
+
+.promo { display: flex; gap: 8px; margin-top: 18px; }
+.promo input {
+  flex: 1; font-family: inherit; font-size: 13.5px;
+  background: var(--pink-bg); border: 1.5px solid transparent;
+  border-radius: 11px; padding: 11px 14px; outline: none;
+  text-transform: uppercase; letter-spacing: 0.06em;
+  transition: border-color .25s, background .25s;
+}
+.promo input:focus { border-color: var(--pink); background: #fff; }
+.promo button {
+  background: var(--ink); color: #fff; border-radius: 11px; padding: 0 18px;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  transition: background .25s;
+}
+.promo button:hover { background: var(--pink-deep); }
+.promo-msg { font-size: 12px; margin-top: 8px; display: none; }
+.promo-msg.ok { display: block; color: #2e9e5b; }
+.promo-msg.bad { display: block; color: #d94f4f; }
+
+.totals { margin-top: 18px; border-top: 1px dashed var(--pink-soft); padding-top: 16px; }
+.trow { display: flex; justify-content: space-between; font-size: 13.5px; color: var(--ink-2); margin-bottom: 9px; }
+.trow.discount { color: #2e9e5b; }
+.trow.grand {
+  font-family: 'Outfit', sans-serif; font-size: 18px; font-weight: 800; color: var(--ink);
+  border-top: 1px solid var(--line); padding-top: 13px; margin-top: 4px;
+}
+.free-ship-note {
+  margin-top: 10px; font-size: 12px; color: var(--pink-deep);
+  background: var(--pink-wash); border-radius: 9px; padding: 9px 12px; text-align: center;
+}
+
+.place-order {
+  width: 100%; margin-top: 18px;
+  background: var(--pink); color: #fff;
+  font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 700;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  padding: 17px; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  box-shadow: 0 10px 26px rgba(226,81,126,0.35);
+  transition: all .28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.place-order:hover { background: var(--pink-deep); transform: translateY(-2px); box-shadow: 0 14px 32px rgba(226,81,126,0.42); }
+.place-order:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+.place-order svg { width: 17px; height: 17px; }
+
+.pay-badges { display: flex; justify-content: center; gap: 8px; margin-top: 14px; }
+.pay-badges span {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.08em; color: var(--muted);
+  border: 1px solid var(--line); border-radius: 6px; padding: 4px 9px; background: #fff;
+}
+
+/* ============ EMPTY STATE ============ */
+.empty {
+  text-align: center; padding: 90px 0 110px; display: none;
+}
+.empty img {
+  width: 170px; margin: 0 auto 6px;
+  mix-blend-mode: multiply;
+}
+.empty h2 { font-size: 26px; font-weight: 800; margin-bottom: 10px; }
+.empty p { font-size: 14.5px; color: var(--ink-2); margin-bottom: 26px; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--pink); color: #fff;
+  font-family: 'Outfit', sans-serif; font-size: 12.5px; font-weight: 700;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  padding: 15px 28px; border-radius: var(--r-sm);
+  box-shadow: 0 8px 22px rgba(226,81,126,0.35);
+  transition: all .28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn-primary:hover { background: var(--pink-deep); transform: translateY(-2px); }
+
+/* ============ SUCCESS OVERLAY ============ */
+.success-overlay {
+  position: fixed; inset: 0; z-index: 300;
+  background: rgba(253,243,246,0.92);
+  backdrop-filter: blur(10px);
+  display: grid; place-items: center;
+  opacity: 0; pointer-events: none;
+  transition: opacity .45s ease;
+}
+.success-overlay.show { opacity: 1; pointer-events: auto; }
+.success-card {
+  background: #fff; border-radius: 28px; box-shadow: var(--shadow-md);
+  padding: 46px 52px; text-align: center; max-width: 430px; width: 90%;
+  transform: translateY(24px) scale(0.97);
+  transition: transform .5s cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative; overflow: hidden;
+}
+.success-overlay.show .success-card { transform: none; }
+.success-card img { width: 150px; margin: 0 auto 4px; mix-blend-mode: multiply; }
+.success-card h2 { font-size: 24px; font-weight: 800; margin-bottom: 10px; }
+.success-card h2 .accent { color: var(--pink); }
+.success-card p { font-size: 14px; color: var(--ink-2); line-height: 1.65; margin-bottom: 8px; }
+.success-card .order-no {
+  font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 13px;
+  color: var(--pink-deep); background: var(--pink-wash);
+  border-radius: 9px; padding: 8px 14px; display: inline-block; margin: 10px 0 22px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .success-overlay, .success-card { transition: none; }
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 960px) {
+  .checkout-grid { grid-template-columns: 1fr; }
+  .summary { position: static; order: -1; }
+}
+@media (max-width: 560px) {
+  .form-row, .card-row { grid-template-columns: 1fr; }
+  .panel { padding: 22px 18px; }
+  .secure-note span { display: none; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="logo" href="index.html" aria-label="Sakura Kicks home">
+      <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <g fill="#ef6f96">
+          <ellipse cx="24" cy="12.5" rx="6.5" ry="8.5"/>
+          <ellipse cx="35" cy="20.5" rx="6.5" ry="8.5" transform="rotate(72 35 20.5)"/>
+          <ellipse cx="30.8" cy="33.5" rx="6.5" ry="8.5" transform="rotate(144 30.8 33.5)"/>
+          <ellipse cx="17.2" cy="33.5" rx="6.5" ry="8.5" transform="rotate(216 17.2 33.5)"/>
+          <ellipse cx="13" cy="20.5" rx="6.5" ry="8.5" transform="rotate(288 13 20.5)"/>
+        </g>
+        <circle cx="24" cy="24" r="4" fill="#fbe3ea"/>
+      </svg>
+      <span class="logo-text">
+        <span class="top">SAKURA</span><br/>
+        <span class="bottom">Kicks</span>
+      </span>
+    </a>
+    <a class="back-link" href="index.html">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+      Continue Shopping
+    </a>
+    <span class="secure-note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+      <span>Secure checkout</span>
+    </span>
+  </div>
+</header>
+
+<div class="container page-title">
+  <h1>Check<span class="accent">out</span></h1>
+  <div class="steps" aria-label="Checkout progress">
+    <span class="on">Cart</span><span class="sep"></span>
+    <span class="on">Details</span><span class="sep"></span>
+    <span>Confirmation</span>
+  </div>
+</div>
+
+<!-- ============ EMPTY STATE ============ -->
+<div class="container empty" id="emptyState">
+  <img src="images/mascot.jpg" alt="Sakura Kicks mascot" />
+  <h2>Your cart is empty!</h2>
+  <p>Looks like you haven't picked your world yet. The petals are waiting.</p>
+  <a href="shop.html" class="btn-primary">Browse Fresh Drops →</a>
+</div>
+
+<!-- ============ CHECKOUT ============ -->
+<main class="container checkout-grid" id="checkoutMain">
+  <form id="checkoutForm" novalidate>
+    <section class="panel">
+      <h2><span class="num">1</span> Contact</h2>
+      <div class="field">
+        <label for="email">Email address</label>
+        <input type="email" id="email" autocomplete="email" placeholder="you@example.com" required />
+        <div class="hint">Please enter a valid email.</div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2><span class="num">2</span> Shipping</h2>
+      <div class="form-row">
+        <div class="field">
+          <label for="fname">First name</label>
+          <input type="text" id="fname" autocomplete="given-name" required />
+          <div class="hint">Required.</div>
+        </div>
+        <div class="field">
+          <label for="lname">Last name</label>
+          <input type="text" id="lname" autocomplete="family-name" required />
+          <div class="hint">Required.</div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="address">Street address</label>
+        <input type="text" id="address" autocomplete="street-address" placeholder="123 Blossom Ave" required />
+        <div class="hint">Required.</div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label for="city">City</label>
+          <input type="text" id="city" autocomplete="address-level2" required />
+          <div class="hint">Required.</div>
+        </div>
+        <div class="field">
+          <label for="zip">ZIP / Postal code</label>
+          <input type="text" id="zip" autocomplete="postal-code" required />
+          <div class="hint">Required.</div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="country">Country</label>
+        <select id="country">
+          <option>United States</option>
+          <option>Canada</option>
+          <option>United Kingdom</option>
+          <option>Japan</option>
+          <option>Australia</option>
+          <option>Germany</option>
+          <option>France</option>
+          <option>Other</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2><span class="num">3</span> Payment</h2>
+      <div class="field">
+        <label for="cardName">Name on card</label>
+        <input type="text" id="cardName" autocomplete="cc-name" required />
+        <div class="hint">Required.</div>
+      </div>
+      <div class="card-row">
+        <div class="field">
+          <label for="cardNum">Card number</label>
+          <input type="text" id="cardNum" inputmode="numeric" autocomplete="cc-number" placeholder="1234 5678 9012 3456" maxlength="19" required />
+          <div class="hint">Enter a 16-digit card number.</div>
+        </div>
+        <div class="field">
+          <label for="cardExp">Expiry</label>
+          <input type="text" id="cardExp" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/YY" maxlength="5" required />
+          <div class="hint">MM/YY</div>
+        </div>
+        <div class="field">
+          <label for="cardCvc">CVC</label>
+          <input type="text" id="cardCvc" inputmode="numeric" autocomplete="cc-csc" placeholder="123" maxlength="4" required />
+          <div class="hint">3–4 digits.</div>
+        </div>
+      </div>
+    </section>
+  </form>
+
+  <aside class="summary">
+    <div class="panel">
+      <h2>Order Summary</h2>
+      <div class="cart-items" id="cartItems"></div>
+
+      <div class="promo">
+        <input type="text" id="promoInput" placeholder="Promo code" aria-label="Promo code" />
+        <button type="button" id="promoBtn">Apply</button>
+      </div>
+      <div class="promo-msg" id="promoMsg"></div>
+
+      <div class="totals">
+        <div class="trow"><span>Subtotal</span><span id="subtotal">$0.00</span></div>
+        <div class="trow discount" id="discountRow" style="display:none"><span>Discount (SAKURA10)</span><span id="discount">−$0.00</span></div>
+        <div class="trow"><span>Shipping</span><span id="shipping">$0.00</span></div>
+        <div class="trow grand"><span>Total</span><span id="grand">$0.00</span></div>
+      </div>
+      <div class="free-ship-note" id="shipNote"></div>
+
+      <button class="place-order" id="placeOrder" form="checkoutForm" type="submit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        Place Order
+      </button>
+      <div class="pay-badges">
+        <span>VISA</span><span>MASTERCARD</span><span>AMEX</span><span>PAYPAL</span>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<!-- ============ SUCCESS ============ -->
+<div class="success-overlay" id="successOverlay" role="dialog" aria-modal="true" aria-labelledby="successTitle">
+  <div class="success-card">
+    <img src="images/mascot.jpg" alt="" aria-hidden="true" />
+    <h2 id="successTitle">Arigatou! <span class="accent">Order placed</span> 🌸</h2>
+    <p>Your kicks are being wrapped in petals. A confirmation email is on its way.</p>
+    <div class="order-no" id="orderNo">Order #SK-00000</div><br/>
+    <a href="index.html" class="btn-primary">Back to Home</a>
+  </div>
+</div>
+
+<script>
+const CART_KEY = 'sk-cart';
+const FREE_SHIP_AT = 120;
+const SHIP_COST = 9.95;
+const getCart = () => { try { return JSON.parse(localStorage.getItem(CART_KEY)) || []; } catch { return []; } };
+const setCart = c => localStorage.setItem(CART_KEY, JSON.stringify(c));
+const fmt = n => '$' + n.toFixed(2);
+
+let promoRate = 0;
+
+function render() {
+  const cart = getCart();
+  const main = document.getElementById('checkoutMain');
+  const empty = document.getElementById('emptyState');
+  if (!cart.length) {
+    main.style.display = 'none';
+    empty.style.display = 'block';
+    return;
+  }
+  main.style.display = '';
+  empty.style.display = 'none';
+
+  const wrap = document.getElementById('cartItems');
+  wrap.innerHTML = '';
+  cart.forEach((item, i) => {
+    const row = document.createElement('div');
+    row.className = 'item';
+    row.innerHTML = `
+      <div class="item-img"><img src="${item.img}" alt="${item.name}" /></div>
+      <div class="item-info">
+        <div class="item-name">${item.name}</div>
+        <div class="item-price">${fmt(item.price)} each</div>
+        <div class="item-controls">
+          <span class="qty">
+            <button type="button" data-act="dec" data-i="${i}" aria-label="Decrease quantity">−</button>
+            <span class="n">${item.qty}</span>
+            <button type="button" data-act="inc" data-i="${i}" aria-label="Increase quantity">+</button>
+          </span>
+          <button type="button" class="remove" data-act="rm" data-i="${i}">Remove</button>
+        </div>
+      </div>
+      <div class="item-total">${fmt(item.price * item.qty)}</div>`;
+    wrap.appendChild(row);
+  });
+
+  const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  const discount = subtotal * promoRate;
+  const afterDiscount = subtotal - discount;
+  const shipping = afterDiscount >= FREE_SHIP_AT ? 0 : SHIP_COST;
+  document.getElementById('subtotal').textContent = fmt(subtotal);
+  document.getElementById('discountRow').style.display = promoRate ? '' : 'none';
+  document.getElementById('discount').textContent = '−' + fmt(discount);
+  document.getElementById('shipping').textContent = shipping === 0 ? 'FREE' : fmt(shipping);
+  document.getElementById('grand').textContent = fmt(afterDiscount + shipping);
+  document.getElementById('shipNote').textContent = shipping === 0
+    ? '🌸 You unlocked free shipping!'
+    : 'Add ' + fmt(FREE_SHIP_AT - afterDiscount) + ' more for free shipping';
+}
+render();
+
+document.getElementById('cartItems').addEventListener('click', e => {
+  const btn = e.target.closest('button[data-act]');
+  if (!btn) return;
+  const cart = getCart();
+  const i = +btn.dataset.i;
+  if (btn.dataset.act === 'inc') cart[i].qty += 1;
+  if (btn.dataset.act === 'dec') { cart[i].qty -= 1; if (cart[i].qty < 1) cart.splice(i, 1); }
+  if (btn.dataset.act === 'rm') cart.splice(i, 1);
+  setCart(cart);
+  render();
+});
+
+/* promo */
+document.getElementById('promoBtn').addEventListener('click', () => {
+  const val = document.getElementById('promoInput').value.trim().toUpperCase();
+  const msg = document.getElementById('promoMsg');
+  if (val === 'SAKURA10') {
+    promoRate = 0.10;
+    msg.className = 'promo-msg ok';
+    msg.textContent = '10% off applied — welcome to the Squad! 🌸';
+  } else {
+    promoRate = 0;
+    msg.className = 'promo-msg bad';
+    msg.textContent = val ? 'Hmm, that code doesn\'t bloom here.' : 'Enter a promo code first.';
+  }
+  render();
+});
+
+/* input formatting */
+const cardNum = document.getElementById('cardNum');
+cardNum.addEventListener('input', () => {
+  const d = cardNum.value.replace(/\D/g, '').slice(0, 16);
+  cardNum.value = d.replace(/(\d{4})(?=\d)/g, '$1 ');
+});
+const cardExp = document.getElementById('cardExp');
+cardExp.addEventListener('input', () => {
+  let d = cardExp.value.replace(/\D/g, '').slice(0, 4);
+  if (d.length >= 3) d = d.slice(0, 2) + '/' + d.slice(2);
+  cardExp.value = d;
+});
+document.getElementById('cardCvc').addEventListener('input', e => {
+  e.target.value = e.target.value.replace(/\D/g, '').slice(0, 4);
+});
+
+/* validation + submit */
+function validate() {
+  let ok = true;
+  const need = ['email', 'fname', 'lname', 'address', 'city', 'zip', 'cardName', 'cardNum', 'cardExp', 'cardCvc'];
+  need.forEach(id => {
+    const el = document.getElementById(id);
+    const field = el.closest('.field');
+    let good = el.value.trim().length > 0;
+    if (id === 'email') good = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim());
+    if (id === 'cardNum') good = el.value.replace(/\D/g, '').length === 16;
+    if (id === 'cardExp') good = /^(0[1-9]|1[0-2])\/\d{2}$/.test(el.value);
+    if (id === 'cardCvc') good = /^\d{3,4}$/.test(el.value);
+    el.classList.toggle('error', !good);
+    field.classList.toggle('show-hint', !good);
+    if (!good) ok = false;
+  });
+  return ok;
+}
+['input', 'change'].forEach(evt =>
+  document.getElementById('checkoutForm').addEventListener(evt, e => {
+    if (e.target.classList.contains('error')) {
+      e.target.classList.remove('error');
+      e.target.closest('.field').classList.remove('show-hint');
+    }
+  })
+);
+
+document.getElementById('checkoutForm').addEventListener('submit', e => {
+  e.preventDefault();
+  if (!getCart().length) return;
+  if (!validate()) {
+    const firstErr = document.querySelector('.field input.error');
+    if (firstErr) firstErr.focus();
+    return;
+  }
+  const no = 'SK-' + String(Math.floor(10000 + Math.random() * 89999));
+  document.getElementById('orderNo').textContent = 'Order #' + no;
+  document.getElementById('successOverlay').classList.add('show');
+  setCart([]);
+});
+</script>
+</body>
+</html>

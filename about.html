@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Our Story — Sakura Kicks</title>
+<meta name="description" content="The story behind Sakura Kicks — anime-inspired premium sneakers built on the sakura aesthetic." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Zen+Maru+Gothic:wght@300;400;500;700&display=swap" rel="stylesheet" />
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --pink:       #ef6f96;
+  --pink-deep:  #e2517e;
+  --pink-soft:  #f9cfdd;
+  --pink-wash:  #fbe3ea;
+  --pink-bg:    #fdf3f6;
+  --ink:        #241a20;
+  --ink-2:      #4a3c43;
+  --muted:      #96858c;
+  --line:       rgba(36,26,32,0.08);
+  --shadow-sm:  0 2px 10px rgba(160,80,110,0.08);
+  --shadow-md:  0 12px 32px rgba(160,80,110,0.14);
+  --r-sm: 10px;
+  --r-lg: 24px;
+}
+
+body {
+  font-family: 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', sans-serif;
+  color: var(--ink); background: #fff;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { font-family: 'Outfit', sans-serif; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+.container { width: min(1240px, 92%); margin: 0 auto; }
+
+/* header (shared) */
+header {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+.nav { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+.logo { display: flex; align-items: center; gap: 10px; }
+.logo svg { width: 34px; height: 34px; }
+.logo-text { line-height: 1; }
+.logo-text .top { font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 21px; letter-spacing: 0.04em; color: var(--pink); }
+.logo-text .bottom { font-size: 9px; letter-spacing: 0.52em; color: var(--ink-2); font-weight: 600; margin-top: 3px; text-transform: uppercase; }
+.nav-links { display: flex; gap: 34px; }
+.nav-links a {
+  font-size: 12.5px; font-weight: 600; letter-spacing: 0.12em;
+  color: var(--ink-2); text-transform: uppercase;
+  position: relative; padding: 6px 0; transition: color .25s;
+}
+.nav-links a::after {
+  content: ''; position: absolute; left: 0; bottom: 0;
+  width: 100%; height: 2px; background: var(--pink); border-radius: 2px;
+  transform: scaleX(0); transform-origin: left;
+  transition: transform .3s cubic-bezier(.4,0,.2,1);
+}
+.nav-links a:hover, .nav-links a.active { color: var(--pink); }
+.nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
+.nav-icons { display: flex; align-items: center; gap: 6px; }
+.icon-btn {
+  width: 40px; height: 40px; border-radius: 50%;
+  display: grid; place-items: center; position: relative;
+  color: var(--ink-2); transition: background .25s, color .25s;
+}
+.icon-btn:hover { background: var(--pink-wash); color: var(--pink-deep); }
+.icon-btn svg { width: 19px; height: 19px; }
+.cart-count {
+  position: absolute; top: 2px; right: 0;
+  min-width: 17px; height: 17px; padding: 0 4px;
+  background: var(--pink-deep); color: #fff;
+  font-size: 10px; font-weight: 700; border-radius: 9px;
+  display: grid; place-items: center;
+  transform: scale(0); transition: transform .3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cart-count.show { transform: scale(1); }
+
+/* story hero */
+.story-hero {
+  position: relative; overflow: hidden; isolation: isolate;
+  background: linear-gradient(135deg, #fff 0%, #fdf0f4 45%, #fbe4ec 100%);
+  padding: 90px 0 100px;
+}
+.story-hero .art {
+  position: absolute; top: -24px; right: -50px; z-index: 1;
+  width: min(52vw, 820px); height: auto;
+  opacity: 0.5; pointer-events: none;
+  -webkit-mask-image: radial-gradient(110% 110% at 76% 12%, rgba(0,0,0,1) 36%, rgba(0,0,0,0.5) 58%, transparent 80%);
+  mask-image: radial-gradient(110% 110% at 76% 12%, rgba(0,0,0,1) 36%, rgba(0,0,0,0.5) 58%, transparent 80%);
+  mix-blend-mode: multiply;
+}
+.story-hero .inner { position: relative; z-index: 5; max-width: 560px; }
+.story-hero .jp { font-size: 14px; color: var(--pink-deep); margin-bottom: 16px; display: block; }
+.story-hero h1 { font-size: clamp(36px, 4.4vw, 54px); font-weight: 800; line-height: 1.08; }
+.story-hero h1 .accent { color: var(--pink); }
+.story-hero p { margin-top: 20px; font-size: 15.5px; line-height: 1.75; color: var(--ink-2); font-weight: 300; }
+
+/* story blocks */
+.story { padding: 80px 0; }
+.story-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 60px; align-items: center; margin-bottom: 90px;
+}
+.story-grid:last-child { margin-bottom: 0; }
+.story-grid.flip .media { order: 2; }
+.story .media {
+  border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--shadow-md);
+}
+.story .media img { width: 100%; height: 100%; object-fit: cover; }
+.story .kicker {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 11.5px; font-weight: 700; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--pink-deep); margin-bottom: 14px;
+}
+.story h2 { font-size: clamp(26px, 2.6vw, 34px); font-weight: 800; line-height: 1.15; }
+.story h2 .accent { color: var(--pink); }
+.story p { margin-top: 16px; font-size: 14.5px; line-height: 1.8; color: var(--ink-2); font-weight: 300; }
+
+/* values band */
+.values {
+  background: linear-gradient(90deg, var(--pink-wash), var(--pink-soft));
+  padding: 60px 0;
+}
+.values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+.value {
+  background: rgba(255,255,255,0.72); border-radius: var(--r-lg);
+  padding: 28px; box-shadow: var(--shadow-sm);
+}
+.value .ico {
+  width: 46px; height: 46px; border-radius: 50%;
+  background: var(--pink-wash); color: var(--pink-deep);
+  display: grid; place-items: center;
+}
+.value .ico svg { width: 21px; height: 21px; }
+.value h3 { font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin: 10px 0 8px; }
+.value p { font-size: 13px; line-height: 1.7; color: var(--ink-2); font-weight: 300; }
+
+/* stats */
+.stats { padding: 70px 0; }
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; text-align: center; }
+.stat .n { font-family: 'Outfit', sans-serif; font-size: clamp(30px, 3vw, 40px); font-weight: 800; color: var(--pink-deep); }
+.stat .l { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
+
+/* cta */
+.cta {
+  text-align: center; padding: 30px 0 100px;
+}
+.cta .mascot {
+  width: 130px; margin: 0 auto 22px;
+  background: #fff; border-radius: 20px; box-shadow: var(--shadow-md);
+}
+.cta h2 { font-size: clamp(26px, 3vw, 36px); font-weight: 800; }
+.cta h2 .accent { color: var(--pink); }
+.cta p { margin: 14px 0 28px; font-size: 14.5px; color: var(--ink-2); font-weight: 300; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--pink); color: #fff;
+  font-family: 'Outfit', sans-serif; font-size: 12.5px; font-weight: 700;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  padding: 15px 28px; border-radius: var(--r-sm);
+  box-shadow: 0 8px 22px rgba(226,81,126,0.35);
+  transition: all .28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn-primary:hover { background: var(--pink-deep); transform: translateY(-2px); }
+
+.mini-footer {
+  background: linear-gradient(180deg, var(--pink-bg), var(--pink-wash));
+  padding: 30px 0; text-align: center;
+  font-size: 12.5px; color: var(--muted);
+}
+.mini-footer a { color: var(--pink-deep); font-weight: 600; }
+
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s ease, transform .8s cubic-bezier(.4,0,.2,1); }
+.reveal.visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
+
+@media (max-width: 1080px) {
+  .nav-links { display: none; }
+  .story-grid { grid-template-columns: 1fr; gap: 30px; }
+  .story-grid.flip .media { order: 0; }
+  .values-grid { grid-template-columns: 1fr; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 34px; }
+  .story-hero .art { opacity: 0.28; width: 90%; right: -18%; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="logo" href="index.html" aria-label="Sakura Kicks home">
+      <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <g fill="#ef6f96">
+          <ellipse cx="24" cy="12.5" rx="6.5" ry="8.5"/>
+          <ellipse cx="35" cy="20.5" rx="6.5" ry="8.5" transform="rotate(72 35 20.5)"/>
+          <ellipse cx="30.8" cy="33.5" rx="6.5" ry="8.5" transform="rotate(144 30.8 33.5)"/>
+          <ellipse cx="17.2" cy="33.5" rx="6.5" ry="8.5" transform="rotate(216 17.2 33.5)"/>
+          <ellipse cx="13" cy="20.5" rx="6.5" ry="8.5" transform="rotate(288 13 20.5)"/>
+        </g>
+        <circle cx="24" cy="24" r="4" fill="#fbe3ea"/>
+      </svg>
+      <span class="logo-text"><span class="top">SAKURA</span><br/><span class="bottom">Kicks</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="about.html" class="active">About</a>
+      <a href="lookbook.html">Lookbook</a>
+      <a href="journal.html">Journal</a>
+    </nav>
+    <div class="nav-icons">
+      <button class="icon-btn" aria-label="Search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+      </button>
+      <button class="icon-btn" aria-label="Account">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg>
+      </button>
+      <a class="icon-btn" href="checkout.html" aria-label="Cart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1.5 13.5a1 1 0 0 1-1 1.1H5.5a1 1 0 0 1-1-1.1L6 7Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<section class="story-hero">
+  <img class="art" src="images/hero-art.jpg" alt="" aria-hidden="true" />
+  <div class="container">
+    <div class="inner">
+      <span class="jp">サクラの美学 · the sakura aesthetic</span>
+      <h1 class="reveal">Born from anime.<br/><span class="accent">Built for the street.</span></h1>
+      <p class="reveal">Sakura Kicks started with a simple thought: the worlds we love on screen deserve a place on our feet. Every pair we make carries the softness of cherry blossom season and the confidence of a main character.</p>
+    </div>
+  </div>
+</section>
+
+<section class="story">
+  <div class="container">
+    <div class="story-grid">
+      <div class="media reveal"><img src="images/shoe-sakura-bloom.jpg" alt="Sakura Bloom sneaker with hand-finished cherry blossom artwork" /></div>
+      <div class="reveal">
+        <span class="kicker">🌸 The Craft</span>
+        <h2>Every panel is a <span class="accent">canvas</span></h2>
+        <p>Our artists hand-compose each colorway like a scene from a story: heroine, blossom branches, a pagoda in the mist. The artwork is printed on premium pebbled leather with gold-line detailing and sealed to survive rain, scuffs, and encore wears.</p>
+        <p>No two drops share a palette. When a colorway sells out, that story is finished, and we move to the next chapter.</p>
+      </div>
+    </div>
+
+    <div class="story-grid flip">
+      <div class="media reveal"><img src="images/hero-art.jpg" alt="Cherry blossom heroine artwork that inspires the brand" /></div>
+      <div class="reveal">
+        <span class="kicker">⛩️ The Aesthetic</span>
+        <h2>Soft looks, <span class="accent">hard rules</span></h2>
+        <p>サクラの美学, the sakura aesthetic, is our design law: pastel gradients balanced with deep inks, ornament that earns its place, and a silhouette that never fights the art. If a detail doesn't serve the story, it doesn't ship.</p>
+        <p>It's why a Sakura Kicks pair reads from across the street and rewards a close-up.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="values">
+  <div class="container values-grid">
+    <div class="value reveal">
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.5 2.5M16.5 16.5 19 19M19 5l-2.5 2.5M7.5 16.5 5 19"/><circle cx="12" cy="12" r="3"/></svg></div>
+      <h3>Anime First</h3>
+      <p>Designed by fans, for fans. Every drop starts as fan art of a world we wish existed, then becomes something you can lace up.</p>
+    </div>
+    <div class="value reveal">
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2l-6.1 3.4 1.4-6.8L2.2 9.1l6.9-.8L12 2Z"/></svg></div>
+      <h3>Limited by Design</h3>
+      <p>Small batches only. Limited quantities keep every pair special and every drop an event worth camping the timeline for.</p>
+    </div>
+    <div class="value reveal">
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21C7 16.5 3 13 3 8.8 3 6 5.2 4 7.8 4c1.7 0 3.2.8 4.2 2.2C13 4.8 14.5 4 16.2 4 18.8 4 21 6 21 8.8c0 4.2-4 7.7-9 12.2Z"/></svg></div>
+      <h3>Made with Love</h3>
+      <p>Premium leather, double-stitched seams, cushioned soles. Merch-grade quality isn't in our vocabulary.</p>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="container stats-grid">
+    <div class="stat reveal"><div class="n">12</div><div class="l">Limited drops</div></div>
+    <div class="stat reveal"><div class="n">40k+</div><div class="l">Squad members</div></div>
+    <div class="stat reveal"><div class="n">28</div><div class="l">Countries shipped</div></div>
+    <div class="stat reveal"><div class="n">4.9★</div><div class="l">Average rating</div></div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="container">
+    <img class="mascot reveal" src="images/mascot.jpg" alt="Sakura Kicks chibi mascot" />
+    <h2 class="reveal">Ready to step into <span class="accent">your world?</span></h2>
+    <p class="reveal">The current collection is live — until it isn't.</p>
+    <a href="shop.html" class="btn-primary reveal">Shop the Collection →</a>
+  </div>
+</section>
+
+<div class="mini-footer">
+  © 2026 Sakura Kicks · <a href="index.html">Home</a> · <a href="shop.html">Shop</a> · <a href="checkout.html">Cart</a>
+</div>
+
+<script>
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+const getCart = () => { try { return JSON.parse(localStorage.getItem('sk-cart')) || []; } catch { return []; } };
+const n = getCart().reduce((s, i) => s + i.qty, 0);
+const badge = document.getElementById('cartCount');
+badge.textContent = n;
+badge.classList.toggle('show', n > 0);
+</script>
+</body>
+</html>
